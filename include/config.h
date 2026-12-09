@@ -9,14 +9,14 @@
 // ===========================================================================
 
 constexpr long     SERIAL_BAUD       = 115200;
-constexpr uint16_t CONTROL_PERIOD_MS = 5;      // 主循环周期 5 ms
+constexpr uint16_t CONTROL_PERIOD_MS = 2;      // 主循环周期 2 ms
 constexpr uint16_t START_DELAY_MS    = 2000;   // 上电等待 2 秒
 constexpr uint16_t DEBUG_PERIOD_MS   = 200;    // 串口打印间隔
 
 // ---------------------------- 循迹速度 -------------------------------------
-constexpr uint8_t BASE_SPEED = 100;  // 文件中的 baseSpeed
+constexpr uint8_t BASE_SPEED = 70;  // 文件中的 baseSpeed
 constexpr uint8_t MAX_SPEED  = 200;  // 文件中的 maxSpeed（保留，实际按 ±255 限幅）
-constexpr float   KP         = 40.0f; // 文件中的 Kp
+constexpr float   KP         = 50.0f; 
 
 // ---------------------------- 起步加速 -------------------------------------
 constexpr uint8_t  ACCEL_STEP     = 8;   // 每次加速步长
@@ -34,6 +34,7 @@ constexpr uint16_t DROP2_MS = 14;
 constexpr uint16_t DROP3_MS = 40;
 
 // ---------------------------- 状态机 ---------------------------------------
+constexpr uint8_t ALL_BLACK_CONFIRM_COUNT = 3;  // 连续 3 次 1111 才算横线（5ms 采样）
 constexpr uint8_t FORWARD_CROSS_TARGET = 4;  // 去程数到 4 条横线后掉头
 constexpr uint8_t RETURN_CROSS_FINISH  = 4;  // 返程第 4 条横线后停车
 

@@ -36,6 +36,7 @@ uint32_t lastControl = 0;
 bool hasCounted = false;
 int forwardCrossCount = 0;
 int returnCrossCount = 0;
+uint8_t allBlackCount = 0;
 
 void selfTest() {
   pinMode(PIN_STATUS_LED, OUTPUT);
@@ -124,7 +125,7 @@ void doingTurn() {
 }
 
 void dropPackage(uint16_t ms) {
-  motor_stop();
+  // 投放时底盘不停，车继续压过横线；停下会卡在横线上不再计数。
   delivery_pulse(ms);
 }
 
@@ -155,7 +156,16 @@ void loop() {
   lastControl = now;
 
   const LineReading reading = line_sensor_read();
-  const bool allBlack = reading.allBlack;
+
+  // 连续多次 1111 才认为是横向黑线，避免光线干扰造成的偶发误判。
+  if (reading.allBlack) {
+    if (allBlackCount < 255) {
+      allBlackCount++;
+    }
+  } else {
+    allBlackCount = 0;
+  }
+  const bool confirmedAllBlack = (allBlackCount >= ALL_BLACK_CONFIRM_COUNT);
 
   switch (state) {
     case CarState::STARTUP:
@@ -172,7 +182,7 @@ void loop() {
       break;
 
     case CarState::TRACK_FORWARD:
-      if (allBlack) {
+      if (confirmedAllBlack) {
         if (!hasCounted) {
           hasCounted = true;
           forwardCrossCount++;
@@ -196,7 +206,7 @@ void loop() {
       break;
 
     case CarState::TRACK_RETURN:
-      if (allBlack) {
+      if (confirmedAllBlack) {
         if (!hasCounted) {
           hasCounted = true;
           returnCrossCount++;
