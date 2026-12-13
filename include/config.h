@@ -27,12 +27,12 @@ constexpr uint16_t ACCEL_INTERVAL_MS = 20;
 
 // ---------------------------- 掉头动作 -------------------------------------
 constexpr int SPIN_SPEED = 255;
-constexpr uint16_t TURN_BACK_MS = 300;
-constexpr uint16_t TURN_SPIN_MS = 740;
-constexpr uint16_t TURN_SETTLE_MS = 250;
+constexpr uint16_t TURN_BACK_MS = 200;
+constexpr uint16_t TURN_SPIN_MS = 1000;
+constexpr uint16_t TURN_SETTLE_MS = 300;
 
 // ---------------------------- 横线与投放 -----------------------------------
-constexpr int FORWARD_CROSS_TARGET = 5 ;
+constexpr int FORWARD_CROSS_TARGET = 4 ;
 constexpr int RETURN_CROSS_FINISH = 4;
 
 constexpr uint16_t DROP1_MS = 11;

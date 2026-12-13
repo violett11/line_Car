@@ -6,8 +6,6 @@
 #include "motor.h"
 #include "pins.h"
 
-namespace {
-
 enum State {
   STATE_STARTUP,
   TRACK_FORWARD,
@@ -82,29 +80,27 @@ void doingTurn() {
   motor_set_pwm(-SPIN_SPEED, -SPIN_SPEED);
   delay(TURN_BACK_MS);
 
-  motor_set_pwm(-SPIN_SPEED, SPIN_SPEED);
+  motor_set_pwm(-SPIN_SPEED + 50, SPIN_SPEED);
   delay(TURN_SPIN_MS);
 
   motor_set_pwm(SPIN_SPEED - 50, SPIN_SPEED);
   delay(TURN_SETTLE_MS);
 }
 
-void dropPackage1() {
-  Serial.println("Reached Drop Point 1! Dropping...");
-  delivery_pulse(DROP1_MS);
-}
+// void dropPackage1() {
+//   Serial.println("Reached Drop Point 1! Dropping...");
+//   delivery_pulse(DROP1_MS);
+// }
 
-void dropPackage2() {
-  Serial.println("Reached Drop Point 2! Dropping...");
-  delivery_pulse(DROP2_MS);
-}
+// void dropPackage2() {
+//   Serial.println("Reached Drop Point 2! Dropping...");
+//   delivery_pulse(DROP2_MS);
+// }
 
-void dropPackage3() {
-  Serial.println("Reached Drop Point 3! Dropping...");
-  delivery_pulse(DROP3_MS);
-}
-
-}  // namespace
+// void dropPackage3() {
+//   Serial.println("Reached Drop Point 3! Dropping...");
+//   delivery_pulse(DROP3_MS);
+// } 
 
 void setup() {
   Serial.begin(SERIAL_BAUD);
@@ -127,6 +123,8 @@ void loop() {
 
         if (currentBaseSpeed >= BASE_SPEED) {
           currentBaseSpeed = BASE_SPEED;
+          motor_set_pwm(BASE_SPEED, BASE_SPEED);
+          delay(600);
           currentState = TRACK_FORWARD;
         }
       }
@@ -139,10 +137,8 @@ void loop() {
         if (!hasCounted) {
           forwardCrossCount++;
           hasCounted = true;
-          trackLine(reading, BASE_SPEED);
-          delay(300);
-          // Serial.print("CROSS F=");
-          // Serial.println(forwardCrossCount); 
+          Serial.print("CROSS F=");
+          Serial.println(forwardCrossCount); 
 
           if (forwardCrossCount >= FORWARD_CROSS_TARGET) {
             currentState = DOING_TURN;
@@ -169,14 +165,15 @@ void loop() {
           Serial.print("CROSS R=");
           Serial.println(returnCrossCount);
 
-          if (returnCrossCount == 1) {
-            dropPackage1();
-          } else if (returnCrossCount == 2) {
-            dropPackage2();
-          } else if (returnCrossCount == 3) {
-            dropPackage3();
-          } else if (returnCrossCount >= RETURN_CROSS_FINISH) {
-            motor_set_pwm(SPIN_SPEED - 10, SPIN_SPEED);
+          // if (returnCrossCount == 1) {
+          //   //dropPackage1();
+          // } else if (returnCrossCount == 2) {
+          //   //dropPackage2();
+          // } else if (returnCrossCount == 3) {
+          //   //dropPackage3();
+          // } else 
+          if (returnCrossCount >= RETURN_CROSS_FINISH) {
+            motor_set_pwm(SPIN_SPEED, SPIN_SPEED);
             delay(250);
             currentState = FINISHED;
           } else {
@@ -193,6 +190,4 @@ void loop() {
       motor_stop();
       break;
   }
-
-  debugPrint(reading);
 }
