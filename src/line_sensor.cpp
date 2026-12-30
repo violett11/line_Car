@@ -13,7 +13,7 @@ const uint8_t kSensorPins[4] = {
 };
 
 // [可调，谨慎] 从左到右的位置权重，必须保持左右对称。
-const int kWeights[4] = {-40, -29, 29, 40};
+const int kWeights[4] = {-31, -29, 29, 31};
 
 }  // namespace
 

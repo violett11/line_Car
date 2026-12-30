@@ -51,7 +51,7 @@ void debugPrint(const LineReading& reading) {
   }
   lastPrintTime = now;
 
-  Serial.print(reading.raw[0]);
+  /*Serial.print(reading.raw[0]);
   Serial.print('\t');
   Serial.print(reading.raw[1]);
   Serial.print('\t');
@@ -61,7 +61,7 @@ void debugPrint(const LineReading& reading) {
   Serial.print("\terr=");
   Serial.print(reading.error, 2);
   Serial.print("\tstate=");
-  Serial.println(stateName());
+  Serial.println(stateName());*/
 }
 
 void trackLine(const LineReading& reading, int baseSpeed) {
@@ -86,21 +86,6 @@ void doingTurn() {
   motor_set_pwm(SPIN_SPEED - 50, SPIN_SPEED);
   delay(TURN_SETTLE_MS);
 }
-
-// void dropPackage1() {
-//   Serial.println("Reached Drop Point 1! Dropping...");
-//   delivery_pulse(DROP1_MS);
-// }
-
-// void dropPackage2() {
-//   Serial.println("Reached Drop Point 2! Dropping...");
-//   delivery_pulse(DROP2_MS);
-// }
-
-// void dropPackage3() {
-//   Serial.println("Reached Drop Point 3! Dropping...");
-//   delivery_pulse(DROP3_MS);
-// } 
 
 void setup() {
   Serial.begin(SERIAL_BAUD);
@@ -165,13 +150,6 @@ void loop() {
           Serial.print("CROSS R=");
           Serial.println(returnCrossCount);
 
-          // if (returnCrossCount == 1) {
-          //   //dropPackage1();
-          // } else if (returnCrossCount == 2) {
-          //   //dropPackage2();
-          // } else if (returnCrossCount == 3) {
-          //   //dropPackage3();
-          // } else 
           if (returnCrossCount >= RETURN_CROSS_FINISH) {
             motor_set_pwm(SPIN_SPEED, SPIN_SPEED);
             delay(250);

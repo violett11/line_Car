@@ -1,28 +1,19 @@
 #include "delivery.h"
 
+#include <Servo.h>
+
 #include "config.h"
 #include "pins.h"
 
+// ===========================================================================
+// 投放舵机：信号线 D13。
+// 上电时直接回到 SERVO_HOME_ANGLE（默认 0 度），不再执行任何投放动作。
+// ===========================================================================
+namespace {
+Servo deliveryServo;
+}
+
 void delivery_begin() {
-  pinMode(PIN_DELIVERY_IN1, OUTPUT);
-  pinMode(PIN_DELIVERY_IN2, OUTPUT);
-  delivery_stop();
-}
-
-void delivery_stop() {
-  digitalWrite(PIN_DELIVERY_IN1, LOW);
-  digitalWrite(PIN_DELIVERY_IN2, LOW);
-}
-
-void delivery_pulse(uint16_t ms) {
-  if (DELIVERY_MOTOR_INVERT) {
-    digitalWrite(PIN_DELIVERY_IN1, LOW);
-    digitalWrite(PIN_DELIVERY_IN2, HIGH);
-  } else {
-    digitalWrite(PIN_DELIVERY_IN1, HIGH);
-    digitalWrite(PIN_DELIVERY_IN2, LOW);
-  }
-
-  delay(ms);
-  delivery_stop();
+  deliveryServo.attach(PIN_DELIVERY_SERVO);
+  deliveryServo.write(SERVO_HOME_ANGLE);
 }

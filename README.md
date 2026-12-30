@@ -55,9 +55,12 @@ WHITE_THRESHOLD = 500
 ENA -> D3，IN1 -> D5，IN2 -> D6
 ENB -> D11，IN3 -> D9，IN4 -> D10
 
-投放 L298N #2：
-ENA -> 5V 跳线帽
-IN1 -> A0，IN2 -> D12
+投放舵机：
+信号线 -> D13
+电源正极 -> 5V（建议独立 5V/BEC）
+电源负极 -> GND，并与 Arduino GND 共地
+
+原投放 L298N #2 不再使用，A0、D12 空闲。
 ```
 
 ## 现场校准

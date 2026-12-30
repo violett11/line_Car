@@ -16,8 +16,9 @@
 //   ENA -> D3，IN1 -> D5，IN2 -> D6
 //   ENB -> D11，IN3 -> D9，IN4 -> D10
 //
-// 投放 L298N #2 A 通道：
-//   ENA -> 5V 跳线帽，IN1 -> A0，IN2 -> D12
+// 投放舵机：
+//   信号线 -> D13，电源正极 -> 5V，负极 -> GND
+//   注意：舵机电源和 Arduino 必须共地。
 // ===========================================================================
 
 // [仅在接线变化时修改] 四路红外循迹传感器
@@ -35,10 +36,8 @@ constexpr uint8_t PIN_DRIVE_RIGHT_EN  = 11;  // ENB，PWM
 constexpr uint8_t PIN_DRIVE_RIGHT_IN3 = 9;
 constexpr uint8_t PIN_DRIVE_RIGHT_IN4 = 10;
 
-// [仅在接线变化时修改] 投放机构方向引脚。
-// ENA 已通过跳线帽接 5V，代码不控制投放 PWM。
-constexpr uint8_t PIN_DELIVERY_IN1 = A0;
-constexpr uint8_t PIN_DELIVERY_IN2 = 12;
+// [仅在接线变化时修改] 投放舵机信号脚。
+constexpr uint8_t PIN_DELIVERY_SERVO = 13;
 
 // [通常不要改] Uno 板载 LED
 constexpr uint8_t PIN_STATUS_LED = LED_BUILTIN;

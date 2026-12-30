@@ -14,8 +14,8 @@ constexpr bool     ENABLE_SERIAL_DEBUG = true;
 
 // ---------------------------- 循迹参数 -------------------------------------
 // [可调] 基础速度和比例系数，按你提供的实现设置。
-constexpr int BASE_SPEED = 100;
-constexpr float KP = 40.0f;
+constexpr int BASE_SPEED = 90;
+constexpr float KP = 40;
 
 // [可调] 模拟量阈值。必须用当前传感器实测黑白值校准。
 constexpr int BLACK_THRESHOLD = 300;
@@ -35,12 +35,10 @@ constexpr uint16_t TURN_SETTLE_MS = 300;
 constexpr int FORWARD_CROSS_TARGET = 4 ;
 constexpr int RETURN_CROSS_FINISH = 4;
 
-constexpr uint16_t DROP1_MS = 11;
-constexpr uint16_t DROP2_MS = 14;
-constexpr uint16_t DROP3_MS = 40;
+// 投放舵机：上电只回到 0 度，不做其他投放动作。
+constexpr int SERVO_HOME_ANGLE =52 ;
 
 // ---------------------------- 方向 -----------------------------------------
 // [可调] 某个轮子方向反了就改对应值。
 constexpr bool LEFT_MOTOR_INVERT = true;
 constexpr bool RIGHT_MOTOR_INVERT = false;
-constexpr bool DELIVERY_MOTOR_INVERT = false;
