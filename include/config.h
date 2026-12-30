@@ -35,8 +35,11 @@ constexpr uint16_t TURN_SETTLE_MS = 300;
 constexpr int FORWARD_CROSS_TARGET = 4 ;
 constexpr int RETURN_CROSS_FINISH = 4;
 
-// 投放舵机：上电只回到 0 度，不做其他投放动作。
-constexpr int SERVO_HOME_ANGLE =52 ;
+// 投放舵机：上电回 0 度，返程三个投放点分别转到 15、30、45 度。
+constexpr int SERVO_HOME_ANGLE = 0;
+constexpr int SERVO_ANGLE_1 = 15;
+constexpr int SERVO_ANGLE_2 = 30;
+constexpr int SERVO_ANGLE_3 = 45;
 
 // ---------------------------- 方向 -----------------------------------------
 // [可调] 某个轮子方向反了就改对应值。

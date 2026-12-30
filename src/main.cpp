@@ -150,6 +150,14 @@ void loop() {
           Serial.print("CROSS R=");
           Serial.println(returnCrossCount);
 
+          if (returnCrossCount == 1) {
+            delivery_drop(1);
+          } else if (returnCrossCount == 2) {
+            delivery_drop(2);
+          } else if (returnCrossCount == 3) {
+            delivery_drop(3);
+          }
+
           if (returnCrossCount >= RETURN_CROSS_FINISH) {
             motor_set_pwm(SPIN_SPEED, SPIN_SPEED);
             delay(250);
